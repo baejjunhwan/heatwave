@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const errs = []; const res = {};
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
   const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
-  await p.route(/fonts\.(googleapis|gstatic)\.com|arcgisonline|openstreetmap/, (r) => r.abort());
+  await p.route(/fonts\.(googleapis|gstatic)\.com|api\.vworld\.kr|arcgisonline|openstreetmap/, (r) => r.abort());
   await p.goto('http://localhost:8767/'); await p.waitForSelector('#loading[hidden]', { state: 'attached' });
   // tab keyboard nav
   await p.focus('#tab-prio'); await p.keyboard.press('ArrowRight'); res.tabKey = await p.evaluate(() => document.querySelector('[aria-selected=true]').dataset.tab);
