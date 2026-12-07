@@ -259,8 +259,8 @@ img.px { image-rendering: pixelated; }
 }
 .home-ctl a { width: auto !important; padding: 0 8px; font-size: 12px; font-weight: 600; background: var(--panel) !important; color: var(--ink) !important; border-color: var(--line) !important; }
 /* OpenStreetMap tiles muted to grey so the choropleth reads first; inverted in dark theme */
-.osm-muted .leaflet-tile { filter: grayscale(1) brightness(1.04) contrast(.92); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .osm-muted .leaflet-tile { filter: grayscale(1) invert(1) brightness(.85) contrast(.9); } }
-:root[data-theme="dark"] .osm-muted .leaflet-tile { filter: grayscale(1) invert(1) brightness(.85) contrast(.9); }
+.base-muted .leaflet-tile { filter: grayscale(1) brightness(1.04) contrast(.92); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .base-muted .leaflet-tile { filter: grayscale(1) invert(1) brightness(.85) contrast(.9); } }
+:root[data-theme="dark"] .base-muted .leaflet-tile { filter: grayscale(1) invert(1) brightness(.85) contrast(.9); }
 
 .legend .sw.dash { border: 1.5px dashed var(--ink-2); }
