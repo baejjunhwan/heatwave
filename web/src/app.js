@@ -178,7 +178,7 @@
     if (!want2025 && map.hasLayer(s2[2025])) map.removeLayer(s2[2025]);
     if (comp && !map.hasLayer(s2[2020])) s2[2020].addTo(map);
     if (!comp && map.hasLayer(s2[2020])) map.removeLayer(s2[2020]);
-    ['esri', 'osm'].forEach((k) => {
+    ['vworld', 'vbase'].forEach((k) => {
       const on = S.base === k;
       if (on && !map.hasLayer(tiles[k])) tiles[k].addTo(map);
       if (!on && map.hasLayer(tiles[k])) map.removeLayer(tiles[k]);
@@ -194,13 +194,17 @@
   }
 
   function setupTiles() {
-    tiles.esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19, attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics',
+    // 위성 지도: 브이월드 영상지도(국토지리정보원 보안처리 항공영상). 인증키는 등록한 서비스 URL(도메인)에서만 작동
+    const VWORLD_KEY = '3B87366A-701C-4ECC-9C4E-D2202E1BB1E9';
+    tiles.vworld = L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${VWORLD_KEY}/Satellite/{z}/{y}/{x}.jpeg`, {
+      minZoom: 6, maxZoom: 19, attribution: '&copy; 국토교통부 <a href="https://www.vworld.kr" target="_blank" rel="noopener">브이월드</a>',
     });
-    // 일반 지도: OpenStreetMap 표준 타일(키 불필요, 한글 지명). 회색조로 눌러 집계구 색이 먼저 보이게 함 (CSS .osm-muted)
-    tiles.osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'osm-muted', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' });
+    // 일반 지도: 브이월드 기본지도(국내 보안 기준 적용, 한글 지명). 회색조로 눌러 집계구 색이 먼저 보이게 함 (CSS .base-muted)
+    tiles.vbase = L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${VWORLD_KEY}/Base/{z}/{y}/{x}.png`, {
+      minZoom: 6, maxZoom: 19, className: 'base-muted', attribution: '&copy; 국토교통부 <a href="https://www.vworld.kr" target="_blank" rel="noopener">브이월드</a>',
+    });
     const disable = (why) => {
-      ['esri', 'osm'].forEach((k) => { const b = $(`.basemap [data-base="${k}"]`); b.disabled = true; b.title = why; });
+      ['vworld', 'vbase'].forEach((k) => { const b = $(`.basemap [data-base="${k}"]`); b.disabled = true; b.title = why; });
     };
     if (ENV === 'artifact') { disable('미리보기 화면에서는 외부 배경지도를 쓸 수 없습니다. 웹사이트에서는 사용할 수 있습니다.'); return; }
     Object.entries(tiles).forEach(([k, t]) => {

@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const errs = [];
   const p = await (await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 })).newPage();
   p.on('pageerror', (e) => errs.push(e.message));
-  await p.route(/fonts\.(googleapis|gstatic)\.com|arcgisonline|openstreetmap/, (r) => r.abort());
+  await p.route(/fonts\.(googleapis|gstatic)\.com|api\.vworld\.kr|arcgisonline|openstreetmap/, (r) => r.abort());
   await p.goto('http://localhost:8767/#ind'); await p.waitForSelector('#loading[hidden]', { state: 'attached' }); await p.waitForTimeout(800);
   const box = await p.locator('#map').boundingBox();
   for (const k of ['drl', 'dnb', 'oldr', 'abs100', 'savi10', 'abs']) {

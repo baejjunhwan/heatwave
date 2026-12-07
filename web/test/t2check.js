@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
     const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, colorScheme: 'light' });
     const p = await ctx.newPage();
     p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-    await p.route(/fonts\.(googleapis|gstatic)\.com|arcgisonline|openstreetmap/, (r) => r.abort());
+    await p.route(/fonts\.(googleapis|gstatic)\.com|api\.vworld\.kr|arcgisonline|openstreetmap/, (r) => r.abort());
     await p.goto('http://localhost:8767/' + hash); await p.waitForSelector('#loading[hidden]', { state: 'attached', timeout: 15000 });
     await p.waitForTimeout(900); return p;
   }
